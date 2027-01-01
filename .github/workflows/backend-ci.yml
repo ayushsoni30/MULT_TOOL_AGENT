@@ -9,6 +9,7 @@ on:
       - 'main.py'
       - 'tools.py'
       - 'requirement.txt'
+      - 'tests/**'
 
   pull_request:
     branches:
@@ -18,6 +19,7 @@ on:
       - 'main.py'
       - 'tools.py'
       - 'requirement.txt'
+      - 'tests/**'
 
 jobs:
   backend-test:
@@ -39,3 +41,6 @@ jobs:
 
       - name: Check Python syntax
         run: python -m compileall -q .
+
+      - name: Run backend tests
+        run: python -m pytest -v

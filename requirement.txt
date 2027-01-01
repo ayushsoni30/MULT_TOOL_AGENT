@@ -11,3 +11,4 @@ newsapi-python
 sympy
 fastapi
 uvicorn
+pytest
