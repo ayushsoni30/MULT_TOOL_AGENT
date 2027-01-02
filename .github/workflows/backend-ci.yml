@@ -1,3 +1,4 @@
+
 name: Backend CI
 
 on:
@@ -46,6 +47,12 @@ jobs:
 
       - name: Check Python syntax
         run: python -m compileall -q .
+
+      - name: Verify API secrets
+        run: |
+          test -n "$TAVILY_API_KEY" && echo "Tavily key found" || exit 1
+          test -n "$NEWS_API_KEY" && echo "News key found" || exit 1
+          test -n "$GROQ_API_KEY" && echo "Groq key found" || exit 1
 
       - name: Run backend tests
         run: python -m pytest -v
