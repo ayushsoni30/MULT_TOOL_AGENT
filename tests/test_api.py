@@ -1,10 +1,16 @@
-from fastapi.testclient import TestClient
-from api import app
+
+import os
 from unittest.mock import patch
 from types import SimpleNamespace
 
-client = TestClient(app)
+os.environ["TAVILY_API_KEY"] = "dummy"
+os.environ["NEWS_API_KEY"] = "dummy"
+os.environ["GROQ_API_KEY"] = "dummy"
 
+from fastapi.testclient import TestClient
+from api import app
+
+client = TestClient(app)
 
 def test_chat():
     with patch("api.agent.stream") as mock_stream:
